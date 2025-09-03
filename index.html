@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div class="splash">
+    <img src="images/logo.png" alt="شعار مطعم جنش">
+  </div>
+
+  <!-- شريط علوي -->
+  <div class="topbar">📍 البرانقه بجوار المسجد الكبير • 📞 01201936368 / 01004978498 / 01055273303</div>
+
+  <!-- هيدر -->
+  <header class="header">
+    <div class="brand">
+      <img src="images/logo.png" alt="شعار مطعم جنش" class="logo" />
+    </div>
+    <button class="nav-toggle" aria-label="فتح القائمة">☰</button>
+    <nav class="nav">
+      <a href="#home">الرئيسية</a>
+      <a href="#menu">القائمة</a>
+      <a href="#about">من نحن</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero reveal">
+    <h1 id="hero-title">أهلاً بكم في مطعم جنش</h1>
+    <p>نكهات أصيلة وتجربة لا تُنسى</p>
+    <a href="#menu" class="btn-primary">تصفح المنيو</a>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu" class="menu reveal">
+    <h2>القائمة</h2>
+    <p class="hint">اضغط على الصورة للتكبير</p>
+    <div class="menu-grid">
+      <img src="images/menu1.png" alt="منيو مطعم جنش - صفحة 1" class="menu-img" />
+      <img src="images/menu2.png" alt="منيو مطعم جنش - صفحة 2" class="menu-img" />
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lightbox-close" aria-label="إغلاق">&times;</button>
+    <img id="lightbox-img" class="lightbox-img" alt="صورة مكبرة للمنيو" />
+  </div>
+
+  <!-- About -->
+  <section id="about" class="about reveal">
+    <h2>من نحن</h2>
+    <p>في مطعم جنش، نحرص على تقديم أكلات ممتعة بمكونات طازجة ولمسة مميزة. هدفنا إنك تخرج مبسوط… وترجع لنا تاني.</p>
+  </section>
+
+  <!-- Contact -->
+<section class="contact">
+  <h2>تواصل معنا</h2>
+  <p>📍 البرانقه بجوار المسجد الكبير</p>
+
+  <a href="tel:01201936368" class="phone" title="اضغط للاتصال">☎️ 01201936368</a>
+  <a href="tel:01004978498" class="phone" title="اضغط للاتصال">☎️ 01004978498</a>
+  <a href="tel:01055273303" class="phone" title="اضغط للاتصال">☎️ 01055273303</a>
+
+  <div class="social">
+    <a href="https://www.facebook.com/share/1B61ELtEwN/" target="_blank" title="تابعنا على فيسبوك"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/8580_mahmoud?igsh=N2FlZGhyN3I0cThn" target="_blank" title="تابعنا على إنستجرام"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/@mahmuedgenih" target="_blank" title="تابعنا على تيك توك"><i class="fab fa-tiktok"></i></a>
+  </div>
+</section>
+
+  <!-- Back to top -->
+  <button id="backToTop" aria-label="العودة للأعلى">↑</button>
+
+  <!-- Footer -->
+<footer>
+  <p>© <span id="year"></span> مطعم جنش - جميع الحقوق محفوظة</p>
+  <p class="designer">تصميم: 
+    <a href="https://www.instagram.com/sayed_ramadan_1?igsh=MWZoeHd0bWEwcmxlOQ==" target="_blank">
+      Sayed Ramadan
+    </a>
+  </p>
+</footer>
+
+  <audio id="clickSound" src="click.mp3" preload="auto"></audio>
+  <script src="script.js"></script>
+  
+  <!-- زر الاتصال العائم -->
+<a href="tel:01201936368" class="call-btn" title="اتصل بنا">
+  <i class="fas fa-phone"></i>
+</a>
+<!-- زر الواتساب العائم -->
+<a href="https://wa.me/201004978498" class="whatsapp-btn" title="راسلنا على واتساب" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+</body>
+</html>

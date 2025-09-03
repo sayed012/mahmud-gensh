@@ -1,0 +1,311 @@
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: "Cairo", sans-serif;
+  direction: rtl;
+}
+body {
+  background: linear-gradient(135deg, #f5d142, #d2a679);
+  color: #3e2f1c;
+}
+
+/* Splash Intro */
+.splash {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: #f5d142;
+  z-index: 100;
+  animation: splashFade 2s ease forwards 2.5s;
+}
+.splash img {
+  width: 120px;
+  opacity: 0; transform: scale(0.6);
+  animation: logoPop 2s ease forwards 0.5s;
+}
+@keyframes splashFade { to { opacity: 0; visibility: hidden; } }
+@keyframes logoPop { to { opacity: 1; transform: scale(1); } }
+
+/* Topbar */
+.topbar {
+  font-size: 12px; text-align: center;
+  padding: 6px 10px;
+  background: rgba(255,255,255,0.35); backdrop-filter: blur(6px);
+}
+
+/* Header */
+.header {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.7); backdrop-filter: blur(8px);
+}
+.logo { height: 44px; }
+.nav { display: none; gap: 14px; }
+.nav a {
+  text-decoration: none; color: #3e2f1c; font-weight: 700;
+  padding: 6px 10px; border-radius: 10px;
+}
+.nav.open {
+  position: absolute; right: 10px; top: 62px;
+  background: rgba(255,255,255,0.95);
+  display: flex; flex-direction: column;
+  padding: 10px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+.nav-toggle {
+  border: none; background: #f5d142; font-size: 20px;
+  padding: 6px 10px; border-radius: 10px; color: #3e2f1c;
+}
+
+/* Hero */
+.hero { text-align: center; padding: 56px 20px 40px; color: #fff; }
+.hero h1 { font-size: 22px; margin: 0 0 10px; }
+.hero p { font-size: 15px; margin: 0 0 16px; }
+.btn-primary {
+  display: inline-block; background: #f5d142; color: #3e2f1c;
+  text-decoration: none; padding: 10px 16px; border-radius: 12px; font-weight: 700;
+}
+
+/* Sections */
+section { margin: 10px 14px 18px; }
+section h2 { text-align: center; margin-bottom: 12px; font-size: 18px; }
+
+/* Menu */
+.menu { background: rgba(255,255,255,0.5); padding: 16px; border-radius: 14px; }
+.menu-grid { display: grid; gap: 14px; }
+.menu-img {
+  width: 100%; border-radius: 14px; cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.18); transition: transform .25s;
+}
+.menu-img:active { transform: scale(0.97); }
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0; display: none;
+  align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.92); z-index: 50; padding: 18px;
+}
+.lightbox-img { max-width: 100%; max-height: 80vh; border-radius: 12px; }
+.lightbox-close {
+  position: absolute; top: 14px; left: 14px;
+  width: 42px; height: 42px; border-radius: 50%;
+  border: none; font-size: 28px; color: #fff;
+  background: rgba(255,255,255,0.12);
+}
+
+/* About */
+.about { background: rgba(255,255,255,0.5); padding: 16px; border-radius: 14px; text-align: center; }
+
+/* Contact */
+.contact { background: rgba(255,255,255,0.5); padding: 16px; border-radius: 14px; text-align: center; }
+.phone-btn, .social-btn {
+  display: block; margin: 6px auto; padding: 12px;
+  border-radius: 12px; font-weight: 700; text-decoration: none;
+  background: #b5883f; color: #fff;
+}
+
+/* Back to top */
+#backToTop {
+  position: fixed; bottom: 18px; left: 18px; z-index: 40;
+  width: 44px; height: 44px; border: none; border-radius: 50%;
+  background: #f5d142; color: #3e2f1c; font-size: 20px;
+  display: none;
+}
+
+/* Footer */
+footer {
+  margin-top: 20px;
+  padding: 15px 10px;
+  font-size: 13px;
+  background: #b5883f;
+  color: white;
+  line-height: 1.6;
+  text-align: center;
+}
+
+footer .designer {
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+footer .designer a {
+  color: #ffeb99;
+  font-weight: bold;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+footer .designer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Reveal Animations */
+.reveal { opacity: 0; transform: translateY(18px); transition: 600ms ease; }
+.reveal.show { opacity: 1; transform: translateY(0); }
+
+/* Ripple */
+.ripple {
+  position: absolute; border-radius: 50%; transform: scale(0);
+  animation: rippleAnim 0.6s linear; background: rgba(255,255,255,0.6);
+}
+@keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+
+/* Hero typing effect */
+.hero h1 span {
+  opacity: 0; display: inline-block; transform: translateY(15px);
+  animation: wordIn 0.6s forwards;
+}
+@keyframes wordIn { to { opacity: 1; transform: translateY(0); } }
+.social {
+  margin-top: 15px;
+}
+
+.social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  margin: 5px;
+  border-radius: 50%;
+  color: white;
+  font-size: 20px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.social a:nth-child(1) { background: #3b5998; }  /* فيسبوك */
+.social a:nth-child(2) { background: #E1306C; }  /* إنستجرام */
+.social a:nth-child(3) { background: #010101; }  /* تيك توك */
+
+.social a:hover {
+  transform: scale(1.1);
+  opacity: 0.85;
+}
+.social a {
+  position: relative;
+}
+
+/* Tooltip مخصص */
+.social a::after {
+  content: attr(title);
+  position: absolute;
+  bottom: -30px;
+  right: 50%;
+  transform: translateX(50%);
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, bottom 0.3s;
+}
+
+.social a:hover::after {
+  opacity: 1;
+  bottom: -40px;
+}
+/* أزرار التليفون */
+.phone {
+  display: block;
+  margin: 8px auto;
+  padding: 10px 16px;
+  background: #b5883f;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 15px;
+  max-width: 220px;
+  transition: transform 0.3s, opacity 0.3s;
+  position: relative;
+}
+
+.phone:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* Tooltip للأرقام */
+.phone::after {
+  content: attr(title);
+  position: absolute;
+  bottom: -28px;
+  right: 50%;
+  transform: translateX(50%);
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, bottom 0.3s;
+}
+
+.phone:hover::after {
+  opacity: 1;
+  bottom: -38px;
+}
+/* زر الاتصال العائم */
+.call-btn {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 55px;
+  height: 55px;
+  background: #28a745;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 200;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.call-btn:hover {
+  transform: scale(1.1);
+  opacity: 0.9;
+}
+/* أنيميشن زر الاتصال */
+@keyframes pulse {
+  0%   { transform: scale(1); box-shadow: 0 0 0 0 rgba(40,167,69, 0.6); }
+  70%  { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(40,167,69, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(40,167,69, 0); }
+}
+
+.call-btn {
+  animation: pulse 2.5s infinite;
+}
+
+/* زر الواتساب العائم */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 90px; /* فوق زر الاتصال */
+  left: 20px;
+  width: 55px;
+  height: 55px;
+  background: #25D366;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 200;
+  transition: transform 0.3s, opacity 0.3s;
+  animation: pulse 3s infinite;
+}
+
+.whatsapp-btn:hover {
+  transform: scale(1.1);
+  opacity: 0.9;
+}
